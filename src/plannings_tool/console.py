@@ -15,7 +15,6 @@ from .diagnostics import (
     display_location,
 )
 from .formatting import format_duration, format_entry_clock, format_entry_title
-from .models import CourseDefinition
 from .scheduler import (
     ScheduleResult,
 )
@@ -58,8 +57,8 @@ def _print_diagnostics(path: Path, diagnostics: Iterable[Diagnostic]) -> None:
         _print_diagnostic(path, diagnostic)
 
 
-def print_schedule(result: ScheduleResult, course: CourseDefinition) -> None:
-    trainer_names = {trainer.id: trainer.name for trainer in course.trainers}
+def print_schedule(result: ScheduleResult) -> None:
+    trainer_names = {trainer.id: trainer.name for trainer in result.course.trainers}
     for day in result.days:
         title = Text(day.label, style="bold cyan")
         if day.date is not None:

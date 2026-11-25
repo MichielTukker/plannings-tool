@@ -76,7 +76,7 @@ def schedule(
     _print_diagnostics(course, result.diagnostics)
     if strict and result.warnings:
         raise typer.Exit(code=1)
-    print_schedule(result, definition)
+    print_schedule(result)
 
 
 @app.command(help="Render a course schedule to PDF, PNG, and Markdown.")
